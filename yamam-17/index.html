@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>يمام 17</title>
+<meta name="claude:search" content="صفحة روابط سريعة لمشروع يمام 17 تفتح بمسح باركود. فيها أربعة أزرار فقط: موقع المشروع، البروشور، الأسعار، التواصل، والبروشور يفتح داخل الصفحة صفحة بعد صفحة. شكلها عنوان كحلي وأزرار عريضة تحته، مثل صفحات link in bio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, plain
+   IDEA a site sign with four actions only
+   PICTURE none on the home view, by request; the brochure view is the brochure pages themselves
+   COLOUR light ground, navy #0e2240 buttons, sand accent; brochure view on the brochure's dark brown
+   TYPE Readex Pro
+   LAYOUT one centered column, max 480px, vertically centered; brochure pages stacked up to 900px */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0a1426);--ink:light-dark(#0e2240,#eef1f6);--btn:light-dark(#0e2240,#1b3561);--sand:#c9a978;--brown:#3b3128}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",system-ui,sans-serif}
+#home{min-height:100%;display:flex;align-items:center;justify-content:center;padding-block:32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+main{width:100%;max-width:480px}
+h1{font-weight:700;font-size:clamp(36px,10vw,48px);line-height:1.05;letter-spacing:-.02em;text-align:center;margin:0 0 28px}
+nav{display:grid;gap:14px}
+.b{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:16px;background:var(--btn);color:#fff;text-decoration:none;font-weight:500;font-size:20px;transition:transform .15s,box-shadow .15s}
+.b:hover{box-shadow:0 0 0 2px var(--sand)}
+.b:active{transform:scale(.985)}
+.b:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.call{background:var(--sand);color:#0e2240}
+#brochure{min-height:100%;background:var(--brown)}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--brown);color:#f3ece0;padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid #574a3c}
+.bar strong{font-weight:500;font-size:17px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--sand);color:#2a221b;text-decoration:none;font-weight:500}
+.pages{display:grid;gap:12px;max-width:900px;margin:0 auto;padding-block:14px 32px;padding-left:max(3vw,10px,env(safe-area-inset-left,0px));padding-right:max(3vw,10px,env(safe-area-inset-right,0px))}
+.pages img{display:block;width:100%;height:auto;border-radius:6px;background:#4a3e33}
+@media(prefers-reduced-motion:reduce){.b{transition:none}}
+</style>
+
+<section id="home">
+  <main>
+    <h1>يمام 17</h1>
+    <nav aria-label="روابط المشروع">
+      <a class="b" href="https://www.google.com/maps/search/?api=1&amp;query=24.759390122503,46.696583042139">موقع المشروع</a>
+      <a class="b" href="#brochure">بروشور المشروع</a>
+      <a class="b" href="https://yamam.sa/projects/yamam-17">الأسعار</a>
+      <a class="b call" href="tel:+966552534000">التواصل</a>
+    </nav>
+  </main>
+</section>
+
+<section id="brochure" hidden="">
+  <div class="bar"><strong>بروشور يمام 17</strong><a class="back" href="#">رجوع</a></div>
+  <div class="pages" id="pages"></div>
+</section>
+
+<script>
+{
+  const home = document.getElementById('home');
+  const bro = document.getElementById('brochure');
+  const pages = document.getElementById('pages');
+  let built = false;
+  function build() {
+    if (built) return;
+    built = true;
+    pages.innerHTML = Array.from({length: 12}, (_, i) => {
+      const n = String(i + 1).padStart(2, '0');
+      return '<img src="/yamam-17/b/p-' + n + '.webp" width="1400" height="1071" alt="صفحة ' + (i + 1) + ' من البروشور"' + (i > 1 ? ' loading="lazy"' : '') + '>';
+    }).join('');
+  }
+  function route() {
+    const show = location.hash === '#brochure';
+    if (show) build();
+    bro.hidden = !show;
+    home.hidden = show;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+}
+</script>
+
+</body></html>
